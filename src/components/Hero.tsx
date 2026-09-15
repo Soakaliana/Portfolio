@@ -7,7 +7,7 @@ import { MdEmail } from 'react-icons/md'
 import { useEffect, useState } from 'react'
 import { useLanguage } from './LanguageProvider'
 
-const TECH_STACK = ['React', 'Next.js', 'TypeScript', 'Laravel', 'Vue.js', 'Flutter']
+const TECH_STACK = ['Next.js', 'React', 'Laravel', 'Node.js', 'Docker', 'Nginx', 'Flutter']
 
 export default function Hero() {
   const name = 'KEVIN Annop Soraya'
@@ -19,11 +19,11 @@ export default function Hero() {
     fr: {
       badge: 'Disponible pour vos projets',
       greeting: 'Bonjour, je suis',
-      subtitle: 'Développeur Full-stack',
-      subtitleAccent: 'Web & Mobile',
+      subtitle: 'Développeur Full-Stack',
+      subtitleAccent: 'Infrastructure & Déploiement',
       description:
-        'Créateur de solutions digitales innovantes, j’accompagne entreprises et institutions dans le développement d’applications web et mobiles performantes, sécurisées et adaptées à leurs besoins métiers.',
-      location: 'Madagascar · Master Informatique ENI Fianarantsoa',
+        'Je conçois, développe et mets en production des applications web et mobiles robustes — conteneurisation Docker, serveurs Linux/VPS, reverse proxy Nginx — pour des entreprises et institutions. Plus de 9 projets menés de la conception au déploiement.',
+      location: 'Antananarivo, Madagascar · Master Informatique ENI Fianarantsoa',
       downloadCv: 'Télécharger CV',
       contact: 'Me contacter',
       scroll: 'Découvrir',
@@ -31,11 +31,11 @@ export default function Hero() {
     en: {
       badge: 'Open to new opportunities',
       greeting: 'Hi, I am',
-      subtitle: 'Full-stack Developer',
-      subtitleAccent: 'Web & Mobile',
+      subtitle: 'Full-Stack Developer',
+      subtitleAccent: 'Infrastructure & Deployment',
       description:
-        'Creator of innovative digital solutions, I support businesses and institutions in developing high-performance, secure, and tailor-made web and mobile applications adapted to their business needs.',
-      location: 'Madagascar · Master\'s in CS at ENI Fianarantsoa',
+        'I design, build, and ship robust web and mobile applications to production — Docker containerization, Linux/VPS servers, Nginx reverse proxy — for businesses and institutions. 9+ projects delivered end-to-end, from conception to deployment.',
+      location: 'Antananarivo, Madagascar · Master\'s in CS at ENI Fianarantsoa',
       downloadCv: 'Download CV',
       contact: 'Contact me',
       scroll: 'Explore',
@@ -180,8 +180,8 @@ export default function Hero() {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10"
           >
             <motion.a
-              href="/CV%20Annop%20Soraya%20Kevin.pdf"
-              download
+              href="/CV-Kevin-Annop-Soraya.pdf"
+              download="CV-Kevin-Annop-Soraya.pdf"
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
               className="group relative bg-accent text-white px-8 py-3.5 rounded-xl font-bold text-base flex items-center gap-2.5 shadow-lg shadow-accent/25 hover:shadow-xl hover:shadow-accent/30 transition-all hover:bg-accent/90 min-w-[200px] justify-center"

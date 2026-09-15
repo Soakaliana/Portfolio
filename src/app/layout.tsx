@@ -14,8 +14,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio KEVIN",
-  description: "Portfolio professionnel de Kevin Annop Soraya, développeur full-stack.",
+  title: "KEVIN Annop Soraya · Développeur Full-Stack & Infrastructure",
+  description:
+    "Portfolio professionnel de Kevin Annop Soraya, développeur full-stack orienté infrastructure et déploiement (Docker, Linux/VPS, Nginx). Plus de 9 projets menés de la conception à la production.",
+  keywords: [
+    "Kevin Annop Soraya",
+    "développeur full-stack",
+    "Docker",
+    "Nginx",
+    "DevOps",
+    "Laravel",
+    "Next.js",
+    "Madagascar",
+  ],
 };
 
 export default function RootLayout({

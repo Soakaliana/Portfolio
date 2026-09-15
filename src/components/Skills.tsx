@@ -2,12 +2,14 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Code, Palette, Database as DatabaseIcon, Server, LayoutList, Cloud } from 'lucide-react'
+import { Code, Palette, Database as DatabaseIcon, Server, LayoutList, Cloud, Container, Wrench, Layers } from 'lucide-react'
 import {
   SiPhp, SiPython, SiTypescript, SiDart,
   SiHtml5, SiCss3, SiJavascript, SiReact, SiVuedotjs, SiNextdotjs, SiTailwindcss,
-  SiLaravel, SiCodeigniter, SiFlask, SiWordpress,
-  SiMysql, SiPostgresql, SiMongodb, SiSqlite
+  SiLaravel, SiLivewire, SiCodeigniter, SiNodedotjs, SiExpress, SiFlask,
+  SiMysql, SiPostgresql, SiMongodb, SiSqlite, SiSupabase,
+  SiDocker, SiNginx, SiUbuntu, SiOvh, SiCpanel,
+  SiGit, SiGithub, SiJsonwebtokens, SiSocketdotio,
 } from 'react-icons/si'
 import { FaJava } from 'react-icons/fa'
 import { useLanguage } from './LanguageProvider'
@@ -34,10 +36,20 @@ export default function Skills() {
   const texts = {
     fr: {
       title: 'Mes Compétences',
-      desc: 'Un aperçu des technologies et outils que je maîtrise pour créer des applications web modernes et performantes.',
+      desc: 'Un aperçu des technologies et outils que je maîtrise pour concevoir, développer et déployer des applications web et mobiles modernes.',
       viewList: 'Liste',
       viewCloud: 'Nuage',
       categories: [
+        {
+          title: 'Infrastructure & DevOps',
+          skills: [
+            { name: 'Docker', description: "Conteneurisation d'applications" },
+            { name: 'Nginx', description: 'Reverse proxy & serveur web' },
+            { name: 'Linux (Ubuntu)', description: 'Administration serveur' },
+            { name: 'VPS OVH', description: 'Hébergement & déploiement VPS' },
+            { name: 'cPanel', description: 'Hébergement mutualisé multi-domaines' },
+          ],
+        },
         {
           title: 'Langages de Programmation',
           skills: [
@@ -64,28 +76,51 @@ export default function Skills() {
           title: 'Backend & Frameworks',
           skills: [
             { name: 'Laravel', description: 'Framework PHP moderne' },
+            { name: 'Livewire', description: 'Interfaces réactives pour Laravel' },
             { name: 'CodeIgniter', description: 'Framework PHP léger' },
+            { name: 'Node.js', description: 'Runtime JavaScript serveur' },
+            { name: 'Express', description: 'Framework Node.js minimaliste' },
             { name: 'Flask', description: 'Micro-framework Python' },
-            { name: 'WordPress', description: 'CMS populaire' },
           ],
         },
         {
-          title: 'Base de Données',
+          title: 'Bases de Données',
           skills: [
             { name: 'MySQL', description: 'SGBD relationnel' },
             { name: 'PostgreSQL', description: 'SGBD avancé' },
             { name: 'MongoDB', description: 'Base NoSQL' },
             { name: 'SQLite', description: 'Base légère' },
+            { name: 'Supabase', description: 'Backend-as-a-Service (Postgres)' },
+          ],
+        },
+        {
+          title: 'Outils & Méthodologies',
+          skills: [
+            { name: 'Git', description: 'Gestion de versions' },
+            { name: 'GitHub / GitLab', description: 'Hébergement de code, collaboration' },
+            { name: 'JWT', description: 'Authentification par tokens' },
+            { name: 'Socket.io', description: 'Communication temps réel' },
+            { name: 'UML · Merise · Agile', description: 'Conception & méthodologie projet' },
           ],
         },
       ],
     },
     en: {
       title: 'My Skills',
-      desc: 'An overview of the technologies and tools I master to build modern and high-performance web applications.',
+      desc: 'An overview of the technologies and tools I use to design, build and deploy modern web and mobile applications.',
       viewList: 'List',
       viewCloud: 'Tags',
       categories: [
+        {
+          title: 'Infrastructure & DevOps',
+          skills: [
+            { name: 'Docker', description: 'Application containerization' },
+            { name: 'Nginx', description: 'Reverse proxy & web server' },
+            { name: 'Linux (Ubuntu)', description: 'Server administration' },
+            { name: 'VPS OVH', description: 'VPS hosting & deployment' },
+            { name: 'cPanel', description: 'Multi-domain shared hosting' },
+          ],
+        },
         {
           title: 'Programming Languages',
           skills: [
@@ -112,9 +147,11 @@ export default function Skills() {
           title: 'Backend & Frameworks',
           skills: [
             { name: 'Laravel', description: 'Modern PHP framework' },
+            { name: 'Livewire', description: 'Reactive interfaces for Laravel' },
             { name: 'CodeIgniter', description: 'Lightweight PHP framework' },
+            { name: 'Node.js', description: 'Server-side JavaScript runtime' },
+            { name: 'Express', description: 'Minimalist Node.js framework' },
             { name: 'Flask', description: 'Python micro-framework' },
-            { name: 'WordPress', description: 'Popular CMS' },
           ],
         },
         {
@@ -124,6 +161,17 @@ export default function Skills() {
             { name: 'PostgreSQL', description: 'Advanced DBMS' },
             { name: 'MongoDB', description: 'NoSQL database' },
             { name: 'SQLite', description: 'Lightweight database' },
+            { name: 'Supabase', description: 'Backend-as-a-Service (Postgres)' },
+          ],
+        },
+        {
+          title: 'Tools & Methodologies',
+          skills: [
+            { name: 'Git', description: 'Version control' },
+            { name: 'GitHub / GitLab', description: 'Code hosting, collaboration' },
+            { name: 'JWT', description: 'Token-based authentication' },
+            { name: 'Socket.io', description: 'Real-time communication' },
+            { name: 'UML · Merise · Agile', description: 'Project design & methodology' },
           ],
         },
       ],
@@ -133,46 +181,71 @@ export default function Skills() {
   const skillCategories: SkillCategory[] = [
     {
       ...texts[lang].categories[0],
-      icon: Code,
+      icon: Container,
       skills: [
-        { ...texts[lang].categories[0].skills[0], icon: <SiPhp className="text-[#777bb4]" size={22} /> },
-        { ...texts[lang].categories[0].skills[1], icon: <SiPython className="text-[#3776ab]" size={22} /> },
-        { ...texts[lang].categories[0].skills[2], icon: <SiTypescript className="text-[#3178c6]" size={22} /> },
-        { ...texts[lang].categories[0].skills[3], icon: <FaJava className="text-[#007396]" size={22} /> },
-        { ...texts[lang].categories[0].skills[4], icon: <SiDart className="text-[#0175c2]" size={22} /> },
+        { ...texts[lang].categories[0].skills[0], icon: <SiDocker className="text-[#2496ed]" size={22} /> },
+        { ...texts[lang].categories[0].skills[1], icon: <SiNginx className="text-[#009639]" size={22} /> },
+        { ...texts[lang].categories[0].skills[2], icon: <SiUbuntu className="text-[#e95420]" size={22} /> },
+        { ...texts[lang].categories[0].skills[3], icon: <SiOvh className="text-[#123f6d]" size={22} /> },
+        { ...texts[lang].categories[0].skills[4], icon: <SiCpanel className="text-[#ff6c2c]" size={22} /> },
       ],
     },
     {
       ...texts[lang].categories[1],
-      icon: Palette,
+      icon: Code,
       skills: [
-        { ...texts[lang].categories[1].skills[0], icon: <SiHtml5 className="text-[#e34f26]" size={22} /> },
-        { ...texts[lang].categories[1].skills[1], icon: <SiCss3 className="text-[#1572b6]" size={22} /> },
-        { ...texts[lang].categories[1].skills[2], icon: <SiJavascript className="text-[#f7df1e]" size={22} /> },
-        { ...texts[lang].categories[1].skills[3], icon: <SiReact className="text-[#61dafb]" size={22} /> },
-        { ...texts[lang].categories[1].skills[4], icon: <SiVuedotjs className="text-[#42b883]" size={22} /> },
-        { ...texts[lang].categories[1].skills[5], icon: <SiNextdotjs className="text-black" size={22} /> },
-        { ...texts[lang].categories[1].skills[6], icon: <SiTailwindcss className="text-[#38bdf8]" size={22} /> },
+        { ...texts[lang].categories[1].skills[0], icon: <SiPhp className="text-[#777bb4]" size={22} /> },
+        { ...texts[lang].categories[1].skills[1], icon: <SiPython className="text-[#3776ab]" size={22} /> },
+        { ...texts[lang].categories[1].skills[2], icon: <SiTypescript className="text-[#3178c6]" size={22} /> },
+        { ...texts[lang].categories[1].skills[3], icon: <FaJava className="text-[#007396]" size={22} /> },
+        { ...texts[lang].categories[1].skills[4], icon: <SiDart className="text-[#0175c2]" size={22} /> },
       ],
     },
     {
       ...texts[lang].categories[2],
-      icon: Server,
+      icon: Palette,
       skills: [
-        { ...texts[lang].categories[2].skills[0], icon: <SiLaravel className="text-[#ff2d20]" size={22} /> },
-        { ...texts[lang].categories[2].skills[1], icon: <SiCodeigniter className="text-[#ee4623]" size={22} /> },
-        { ...texts[lang].categories[2].skills[2], icon: <SiFlask className="text-[#000000]" size={22} /> },
-        { ...texts[lang].categories[2].skills[3], icon: <SiWordpress className="text-[#21759b]" size={22} /> },
+        { ...texts[lang].categories[2].skills[0], icon: <SiHtml5 className="text-[#e34f26]" size={22} /> },
+        { ...texts[lang].categories[2].skills[1], icon: <SiCss3 className="text-[#1572b6]" size={22} /> },
+        { ...texts[lang].categories[2].skills[2], icon: <SiJavascript className="text-[#f7df1e]" size={22} /> },
+        { ...texts[lang].categories[2].skills[3], icon: <SiReact className="text-[#61dafb]" size={22} /> },
+        { ...texts[lang].categories[2].skills[4], icon: <SiVuedotjs className="text-[#42b883]" size={22} /> },
+        { ...texts[lang].categories[2].skills[5], icon: <SiNextdotjs className="text-black" size={22} /> },
+        { ...texts[lang].categories[2].skills[6], icon: <SiTailwindcss className="text-[#38bdf8]" size={22} /> },
       ],
     },
     {
       ...texts[lang].categories[3],
+      icon: Server,
+      skills: [
+        { ...texts[lang].categories[3].skills[0], icon: <SiLaravel className="text-[#ff2d20]" size={22} /> },
+        { ...texts[lang].categories[3].skills[1], icon: <SiLivewire className="text-[#4e56a6]" size={22} /> },
+        { ...texts[lang].categories[3].skills[2], icon: <SiCodeigniter className="text-[#ee4623]" size={22} /> },
+        { ...texts[lang].categories[3].skills[3], icon: <SiNodedotjs className="text-[#339933]" size={22} /> },
+        { ...texts[lang].categories[3].skills[4], icon: <SiExpress className="text-black" size={22} /> },
+        { ...texts[lang].categories[3].skills[5], icon: <SiFlask className="text-black" size={22} /> },
+      ],
+    },
+    {
+      ...texts[lang].categories[4],
       icon: DatabaseIcon,
       skills: [
-        { ...texts[lang].categories[3].skills[0], icon: <SiMysql className="text-[#4479a1]" size={22} /> },
-        { ...texts[lang].categories[3].skills[1], icon: <SiPostgresql className="text-[#336791]" size={22} /> },
-        { ...texts[lang].categories[3].skills[2], icon: <SiMongodb className="text-[#47a248]" size={22} /> },
-        { ...texts[lang].categories[3].skills[3], icon: <SiSqlite className="text-[#003b57]" size={22} /> },
+        { ...texts[lang].categories[4].skills[0], icon: <SiMysql className="text-[#4479a1]" size={22} /> },
+        { ...texts[lang].categories[4].skills[1], icon: <SiPostgresql className="text-[#336791]" size={22} /> },
+        { ...texts[lang].categories[4].skills[2], icon: <SiMongodb className="text-[#47a248]" size={22} /> },
+        { ...texts[lang].categories[4].skills[3], icon: <SiSqlite className="text-[#003b57]" size={22} /> },
+        { ...texts[lang].categories[4].skills[4], icon: <SiSupabase className="text-[#3ecf8e]" size={22} /> },
+      ],
+    },
+    {
+      ...texts[lang].categories[5],
+      icon: Wrench,
+      skills: [
+        { ...texts[lang].categories[5].skills[0], icon: <SiGit className="text-[#f05032]" size={22} /> },
+        { ...texts[lang].categories[5].skills[1], icon: <SiGithub className="text-[#181717]" size={22} /> },
+        { ...texts[lang].categories[5].skills[2], icon: <SiJsonwebtokens className="text-black" size={22} /> },
+        { ...texts[lang].categories[5].skills[3], icon: <SiSocketdotio className="text-black" size={22} /> },
+        { ...texts[lang].categories[5].skills[4], icon: <Layers className="text-accent" size={22} /> },
       ],
     },
   ]

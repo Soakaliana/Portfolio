@@ -22,13 +22,13 @@ export default function Contact() {
     {
       icon: FaWhatsapp,
       title: 'WhatsApp',
-      value: '034 51 409 52',
+      value: '+261 34 51 409 52',
       href: 'https://wa.me/261345140952'
     },
     {
       icon: MapPin,
       title: 'Localisation',
-      value: 'Madagascar, Antananarivo',
+      value: 'Amboditsiry, Antananarivo',
       href: '#'
     }
   ]
@@ -121,23 +121,34 @@ export default function Contact() {
               viewport={{ once: true }}
               className="p-6 bg-white rounded-2xl shadow-md hover:shadow-xl border border-black/10 transition-all space-y-6"
             >
-              {contactInfo.map((info) => (
-                <a
-                  key={info.title}
-                  href={info.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-4"
-                >
-                  <div className="w-14 h-14 bg-accent rounded-full flex items-center justify-center shadow-lg">
-                    <info.icon size={28} className="text-white" />
+              {contactInfo.map((info) => {
+                const content = (
+                  <>
+                    <div className="w-14 h-14 bg-accent rounded-full flex items-center justify-center shadow-lg">
+                      <info.icon size={28} className="text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-black">{info.title}</h4>
+                      <p className="text-black/60">{info.value}</p>
+                    </div>
+                  </>
+                )
+                return info.href && info.href !== '#' ? (
+                  <a
+                    key={info.title}
+                    href={info.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center space-x-4 group"
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div key={info.title} className="flex items-center space-x-4">
+                    {content}
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-black">{info.title}</h4>
-                    <p className="text-black/60">{info.value}</p>
-                  </div>
-                </a>
-              ))}
+                )
+              })}
             </motion.div>
           </div>
 

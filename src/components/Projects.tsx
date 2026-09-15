@@ -1,25 +1,33 @@
 'use client'
 
 import { motion, AnimatePresence } from 'framer-motion'
-import { ExternalLink, Github, Code, Globe, Expand, LayoutGrid, AlignLeft } from 'lucide-react'
+import {
+  ExternalLink, Github, Code, Globe, Expand, LayoutGrid, AlignLeft,
+  Briefcase, HeartPulse, FlaskConical, Smartphone, Sprout, Landmark,
+} from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import type { FC } from 'react'
 import Image from 'next/image'
 import { useLanguage } from './LanguageProvider'
 
-type Project = {
-  title: string
-  description: string
+type ProjectMeta = {
   technologies: string[]
   category: string
   icon: LucideIcon
   github: string
   live: string
   featured: boolean
-  period?: string
   images?: string[]
 }
+
+type ProjectText = {
+  title: string
+  description: string
+  period?: string
+}
+
+type Project = ProjectText & ProjectMeta
 
 type ViewMode = 'grid' | 'list'
 
@@ -31,7 +39,7 @@ export default function Projects() {
   const texts = {
     fr: {
       title: 'Mes Projets',
-      desc: 'Découvrez une sélection de mes projets récents, démontrant mes compétences en développement web et mobile.',
+      desc: 'Découvrez une sélection de mes projets récents, démontrant mes compétences en développement web, mobile et déploiement d’infrastructure.',
       all: 'Tous les Projets',
       seeAll: 'Voir tous les projets',
       demo: 'Démo',
@@ -44,10 +52,76 @@ export default function Projects() {
       viewGrid: 'Grille',
       viewList: 'Liste',
       highlight: 'À la une',
+      projects: [
+        {
+          title: 'Plateforme Mobile Banking Multi-opérateurs',
+          description:
+            "Plateforme de gestion opérationnelle pour un réseau d'agences multi-opérateurs (YAS, Airtel, Orange) : stocks de puces et téléphones, caisse, facturation fournisseurs et rapprochement bancaire. Déploiement conteneurisé Docker derrière un reverse proxy Nginx, authentification JWT et notifications temps réel via Socket.io.",
+          period: 'Novembre 2025 — Juin 2026',
+        },
+        {
+          title: 'SIRH v2 — SaaS Ressources Humaines',
+          description:
+            'Application SaaS RH en développement continu : pointage, congés, permissions, paie, contrats et gestion des employés. Déploiement et automatisation sur hébergement cPanel (cron, alertes SMTP).',
+          period: 'Novembre 2025 — en cours',
+        },
+        {
+          title: 'Plateforme PSAD — Santé à Domicile',
+          description:
+            'Plateforme de suivi pour un prestataire de santé à domicile : gestion des collaborateurs, techniciens et managers, suivi des installations matérielles et des patients à distance. Déploiement et administration sur VPS OVH.',
+          period: '2025 — Août 2026',
+        },
+        {
+          title: 'Cafeo — Backoffice ERP',
+          description:
+            "Backoffice complet pour digitaliser la chaîne de valeur d'une entreprise de production d'huiles essentielles (collecte, distillation, ventes, facturation). Module de trésorerie et dashboards avec exports Excel/PDF.",
+          period: '2026',
+        },
+        {
+          title: 'Zavamisy — Petites Annonces',
+          description:
+            'Application mobile multiplateforme de petites annonces (Android, iOS, Web) publiée sur le Play Store : annonces géolocalisées, favoris, likes et commentaires.',
+          period: '2026',
+        },
+        {
+          title: 'Comexoi — Filière Litchi',
+          description:
+            'PWA de gestion de la filière litchi : suivi des collectes, livraisons, pesage et paiements. Déploiement sur hébergement cPanel.',
+          period: 'Juillet – Octobre 2025',
+        },
+        {
+          title: 'Via Industries — Matières Premières Agricoles',
+          description:
+            "Plateforme de gestion de matières premières agricoles (girofle, feuilles...) : suivi des stocks, des collectes et des flux de production de bout en bout. Pilotage technique de 3 équipes.",
+          period: 'Janvier – Juin 2025',
+        },
+        {
+          title: 'Gestion de la Scolarité Universitaire',
+          description:
+            'Application pour la gestion de la scolarité universitaire, suivi des notes, gestion financière, planification des emplois du temps, gestion des rôles et génération de documents PDF.',
+          period: 'Août – Décembre 2024',
+        },
+        {
+          title: "Gestion de Planning d'Entreprise",
+          description:
+            'Application web pour la gestion du personnel et la planification hebdomadaire des tâches, avec tableau de bord interactif et génération automatique de rapports PDF.',
+          period: 'Avril – Juin 2024',
+        },
+        {
+          title: 'MINICO',
+          description: 'Application pour faciliter les problèmes de transports en utilisant la méthode MINICO.',
+        },
+        {
+          title: 'Gestion des Congés',
+          description:
+            'Application pour la gestion des congés des employés, demandes, validation, calcul automatique des droits, historique, interface de consultation pour employé et responsable.',
+          period: 'Août – Novembre 2023',
+        },
+      ] as ProjectText[],
     },
     en: {
       title: 'My Projects',
-      desc: 'Discover a selection of my recent projects, showcasing my skills in web and mobile development.',
+      desc: 'Discover a selection of my recent projects, showcasing my skills in web, mobile development and infrastructure deployment.',
       all: 'All Projects',
       seeAll: 'See all projects',
       demo: 'Demo',
@@ -60,34 +134,139 @@ export default function Projects() {
       viewGrid: 'Grid',
       viewList: 'List',
       highlight: 'Featured',
+      projects: [
+        {
+          title: 'Multi-Operator Mobile Banking Platform',
+          description:
+            'Operations management platform for a multi-operator agency network (YAS, Airtel, Orange): SIM/phone stock, cash register, supplier billing and bank reconciliation. Docker-based deployment behind an Nginx reverse proxy, JWT authentication and real-time notifications via Socket.io.',
+          period: 'November 2025 — June 2026',
+        },
+        {
+          title: 'HR SaaS Platform (SIRH v2)',
+          description:
+            'SaaS HR application in continuous development: time tracking, leave, permissions, payroll, contracts and employee management. Deployment and automation on cPanel hosting (cron jobs, SMTP alerts).',
+          period: 'November 2025 — present',
+        },
+        {
+          title: 'PSAD Platform — Home Healthcare',
+          description:
+            'Monitoring platform for a home healthcare provider: management of staff, technicians and managers, tracking of equipment installations and remote patients. Deployed and administered on an OVH VPS.',
+          period: '2025 — August 2026',
+        },
+        {
+          title: 'Cafeo — ERP Backoffice',
+          description:
+            'Complete backoffice to digitize the value chain of an essential-oil production company (collection, distillation, sales, billing). Treasury module and dashboards with Excel/PDF exports.',
+          period: '2026',
+        },
+        {
+          title: 'Zavamisy — Classifieds App',
+          description:
+            'Multiplatform classifieds mobile app (Android, iOS, Web) published on the Play Store: geolocated listings, favorites, likes and comments.',
+          period: '2026',
+        },
+        {
+          title: 'Comexoi — Lychee Supply Chain',
+          description:
+            'PWA for managing the lychee supply chain: tracking collections, deliveries, weighing and payments. Deployed on cPanel hosting.',
+          period: 'July – October 2025',
+        },
+        {
+          title: 'Via Industries — Agricultural Raw Materials',
+          description:
+            'Agricultural raw-materials management platform (cloves, leaves...): end-to-end tracking of stock, collection and production flow. Technical lead for 3 teams.',
+          period: 'January – June 2025',
+        },
+        {
+          title: 'University Academic Management',
+          description:
+            'Application for university academic management: grade tracking, financial management, timetable planning, role management and PDF document generation.',
+          period: 'August – December 2024',
+        },
+        {
+          title: 'Company Scheduling Management',
+          description:
+            'Web application for staff management and weekly task scheduling, with an interactive dashboard and automatic PDF report generation.',
+          period: 'April – June 2024',
+        },
+        {
+          title: 'MINICO',
+          description: 'Application to ease transportation problems using the MINICO method.',
+        },
+        {
+          title: 'Leave Management System',
+          description:
+            'Application for managing employee leave: requests, validation, automatic entitlement calculation, history, and dedicated views for employees and managers.',
+          period: 'August – November 2023',
+        },
+      ] as ProjectText[],
     },
   }
 
-  const projects: Project[] = [
+  const projectsMeta: ProjectMeta[] = [
     {
-      title: 'Gestion de planning d’Entreprise',
-      description:
-        'Application web pour la gestion du personnel et la planification hebdomadaire des tâches, avec tableau de bord interactif et génération automatique de rapports PDF.',
-      technologies: ['Laravel', 'Vue.js', 'MySQL', 'Tailwind CSS'],
+      technologies: ['Node.js/Express', 'Docker', 'Nginx', 'JWT', 'Socket.io'],
+      category: 'Infrastructure & DevOps',
+      icon: Landmark,
+      github: '#',
+      live: '#',
+      featured: true,
+    },
+    {
+      technologies: ['Laravel', 'Livewire', 'MySQL', 'cPanel'],
+      category: 'Full Stack',
+      icon: Briefcase,
+      github: '#',
+      live: '#',
+      featured: true,
+    },
+    {
+      technologies: ['Node.js', 'Flutter', 'MongoDB', 'VPS OVH'],
+      category: 'Full Stack',
+      icon: HeartPulse,
+      github: '#',
+      live: '#',
+      featured: false,
+    },
+    {
+      technologies: ['Laravel 12', 'Sanctum', 'Next.js', 'TypeScript'],
+      category: 'Full Stack',
+      icon: FlaskConical,
+      github: '#',
+      live: '#',
+      featured: false,
+    },
+    {
+      technologies: ['Flutter', 'Supabase'],
+      category: 'Mobile',
+      icon: Smartphone,
+      github: '#',
+      live: '#',
+      featured: false,
+    },
+    {
+      technologies: ['Laravel', 'Next.js', 'MySQL', 'PWA'],
+      category: 'Full Stack',
+      icon: Sprout,
+      github: '#',
+      live: '#',
+      featured: false,
+    },
+    {
+      technologies: ['Laravel', 'Next.js', 'MySQL'],
       category: 'Full Stack',
       icon: Globe,
       github: '#',
       live: '#',
-      featured: true,
-      period: 'Avril - Juin 2025',
-      images: ['/affichage plannings.png', '/plannings.png'],
+      featured: false,
     },
     {
-      title: 'Gestion de la scolarité Universitaire',
-      description:
-        'Application pour la gestion de la scolarité universitaire, suivi des notes, gestion financière, planification des emplois du temps, gestion des rôles et génération de documents PDF.',
       technologies: ['Laravel', 'Blade', 'MySQL', 'Bootstrap'],
       category: 'Full Stack',
       icon: Globe,
       github: '#',
       live: '#',
       featured: true,
-      period: 'Décembre - Avril 2025',
       images: [
         '/login masca.png',
         '/filiere.png',
@@ -98,8 +277,15 @@ export default function Projects() {
       ],
     },
     {
-      title: ' MINICO',
-      description: 'Application pour faciliter les problèmes de transports en utilisant la methode MINICO.',
+      technologies: ['Laravel', 'Vue.js', 'MySQL', 'Tailwind CSS'],
+      category: 'Full Stack',
+      icon: Globe,
+      github: '#',
+      live: '#',
+      featured: true,
+      images: ['/affichage plannings.png', '/plannings.png'],
+    },
+    {
       technologies: ['Python', 'Flask', 'Bootstrap'],
       category: 'Full Stack',
       icon: Globe,
@@ -109,16 +295,12 @@ export default function Projects() {
       images: ['/minico.png'],
     },
     {
-      title: 'Gestion des Congés',
-      description:
-        'Application pour la gestion des congés des employés, demandes, validation, calcul automatique des droits, historique, interface de consultation pour employé et responsable.',
       technologies: ['CodeIgniter', 'MySQL', 'Bootstrap'],
       category: 'Backend',
       icon: Code,
       github: '#',
       live: '#',
       featured: false,
-      period: 'Août - Novembre 2023',
       images: [
         '/login.png',
         '/ajout perso.png',
@@ -133,10 +315,14 @@ export default function Projects() {
   ]
 
   const t = texts[lang]
+  const projects: Project[] = t.projects.map((text, index) => ({ ...text, ...projectsMeta[index] }))
   const orderedProjects: Project[] = [
     ...projects.filter((p) => p.featured),
     ...projects.filter((p) => !p.featured),
   ]
+
+  const hasGithub = (project: Project) => Boolean(project.github && project.github !== '#')
+  const hasLive = (project: Project) => Boolean(project.live && project.live !== '#')
 
   return (
     <section id="projects" className="relative py-20 bg-white overflow-hidden">
@@ -244,15 +430,19 @@ export default function Projects() {
                               {project.title}
                             </h3>
                             <div className="flex space-x-2">
-                              <motion.a
-                                href={project.github}
-                                whileHover={{ scale: 1.15, rotate: 5 }}
-                                whileTap={{ scale: 0.9 }}
-                                className="p-3 rounded-xl bg-cv-muted text-black hover:bg-accent/10 transition-all shadow-md hover:shadow-lg"
-                              >
-                                <Github size={18} />
-                              </motion.a>
-                              {project.live && project.live !== '#' && (
+                              {hasGithub(project) && (
+                                <motion.a
+                                  href={project.github}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  whileHover={{ scale: 1.15, rotate: 5 }}
+                                  whileTap={{ scale: 0.9 }}
+                                  className="p-3 rounded-xl bg-cv-muted text-black hover:bg-accent/10 transition-all shadow-md hover:shadow-lg"
+                                >
+                                  <Github size={18} />
+                                </motion.a>
+                              )}
+                              {hasLive(project) && (
                                 <motion.a
                                   href={project.live}
                                   target="_blank"
@@ -320,14 +510,18 @@ export default function Projects() {
                             {project.title}
                           </h3>
                           <div className="flex space-x-2">
-                            <motion.a
-                              href={project.github}
-                              whileHover={{ scale: 1.2, rotate: 5 }}
-                              whileTap={{ scale: 0.9 }}
-                              className="p-2 rounded-lg bg-cv-muted text-black hover:bg-accent/10 transition-all shadow-sm"
-                            >
-                              <Github size={16} />
-                            </motion.a>
+                            {hasGithub(project) && (
+                              <motion.a
+                                href={project.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                whileHover={{ scale: 1.2, rotate: 5 }}
+                                whileTap={{ scale: 0.9 }}
+                                className="p-2 rounded-lg bg-cv-muted text-black hover:bg-accent/10 transition-all shadow-sm"
+                              >
+                                <Github size={16} />
+                              </motion.a>
+                            )}
                             <motion.a
                               href="#"
                               onClick={(e) => {
@@ -341,7 +535,7 @@ export default function Projects() {
                             >
                               <Expand size={16} />
                             </motion.a>
-                            {project.live && project.live !== '#' && (
+                            {hasLive(project) && (
                               <motion.a
                                 href={project.live}
                                 target="_blank"
@@ -349,9 +543,9 @@ export default function Projects() {
                                 whileHover={{ scale: 1.15 }}
                                 whileTap={{ scale: 0.9 }}
                                 className="px-3 py-2 rounded-lg bg-accent text-white hover:bg-accent/90 transition-all font-bold text-xs shadow-md"
-                                aria-label="Voir la démo du projet"
+                                aria-label={t.demo}
                               >
-                                Demo
+                                {t.demo}
                               </motion.a>
                             )}
                           </div>
@@ -432,15 +626,19 @@ export default function Projects() {
                       ))}
                     </div>
                     <div className="mt-auto flex flex-wrap gap-2">
-                      <motion.a
-                        href={project.github}
-                        whileHover={{ scale: 1.03 }}
-                        whileTap={{ scale: 0.97 }}
-                        className="inline-flex items-center gap-2 rounded-lg border-2 border-accent bg-white px-4 py-2 text-sm font-semibold text-accent hover:bg-accent-light"
-                      >
-                        <Github size={16} />
-                        {t.github}
-                      </motion.a>
+                      {hasGithub(project) && (
+                        <motion.a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          whileHover={{ scale: 1.03 }}
+                          whileTap={{ scale: 0.97 }}
+                          className="inline-flex items-center gap-2 rounded-lg border-2 border-accent bg-white px-4 py-2 text-sm font-semibold text-accent hover:bg-accent-light"
+                        >
+                          <Github size={16} />
+                          {t.github}
+                        </motion.a>
+                      )}
                       <motion.button
                         type="button"
                         whileHover={{ scale: 1.03 }}
@@ -451,7 +649,7 @@ export default function Projects() {
                         <Expand size={16} />
                         {t.detail}
                       </motion.button>
-                      {project.live && project.live !== '#' && (
+                      {hasLive(project) && (
                         <motion.a
                           href={project.live}
                           target="_blank"
@@ -534,7 +732,7 @@ export default function Projects() {
                   ))}
               </div>
               <div className="flex gap-3 mt-2">
-                {selectedProject.github && (
+                {hasGithub(selectedProject) && (
                   <a
                     href={selectedProject.github}
                     target="_blank"
@@ -544,7 +742,7 @@ export default function Projects() {
                     {t.github}
                   </a>
                 )}
-                {selectedProject.live && selectedProject.live !== '#' && (
+                {hasLive(selectedProject) && (
                   <a
                     href={selectedProject.live}
                     target="_blank"

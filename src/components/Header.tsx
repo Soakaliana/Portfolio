@@ -16,6 +16,7 @@ export default function Header() {
       nav: [
         { name: 'Accueil', href: '#home' },
         { name: 'À propos', href: '#about' },
+        { name: 'Expérience', href: '#experience' },
         { name: 'Compétences', href: '#skills' },
         { name: 'Projets', href: '#projects' },
         { name: 'Contact', href: '#contact' },
@@ -27,6 +28,7 @@ export default function Header() {
       nav: [
         { name: 'Home', href: '#home' },
         { name: 'About', href: '#about' },
+        { name: 'Experience', href: '#experience' },
         { name: 'Skills', href: '#skills' },
         { name: 'Projects', href: '#projects' },
         { name: 'Contact', href: '#contact' },

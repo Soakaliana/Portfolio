@@ -1,17 +1,32 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Heart, Music, Utensils } from 'lucide-react'
+import { GraduationCap, Heart, MapPin, Music, Server, Utensils } from 'lucide-react'
 import Image from 'next/image'
 import { useLanguage } from './LanguageProvider'
 
 export default function About() {
   const { lang } = useLanguage()
   const texts = {
-    fr: `Développeur Full-Stack et créateur de solutions digitales, je conçois des applications web et mobiles modernes, sécurisées et adaptées aux besoins des entreprises. <br />
-    Mon objectif : transformer les idées en produits performants, intuitifs et évolutifs.`,
-    en: `Full-Stack Developer and digital solutions creator, I design modern, secure, and business-oriented web and mobile applications. My goal is to transform ideas into high-performance, intuitive, and scalable products.`
+    fr: `Développeur Full-Stack avec une pratique concrète du déploiement et de l'administration d'infrastructure en production : conteneurisation Docker, reverse proxy Nginx, VPS Linux et hébergements cPanel. <br />
+    Plus de 9 projets menés de la conception à la mise en production — SaaS RH, mobile banking, ERP, plateformes agricoles et de santé à distance — avec une orientation croissante vers les pratiques DevOps : fiabilité applicative, automatisation et gestion d'infrastructure.`,
+    en: `Full-Stack Developer with hands-on experience deploying and administering production infrastructure: Docker containerization, Nginx reverse proxy, Linux VPS and cPanel hosting. More than 9 projects delivered from design to production — HR SaaS, mobile banking, ERP, agricultural and remote-healthcare platforms — with a growing focus on DevOps practices: application reliability, automation and infrastructure management.`
   }
+
+  const quickFacts = {
+    fr: [
+      { icon: MapPin, label: 'Localisation', value: 'Antananarivo, Madagascar' },
+      { icon: GraduationCap, label: 'Formation', value: 'Master II Informatique — ENI Fianarantsoa' },
+      { icon: Server, label: 'Orientation', value: 'Infrastructure & Déploiement' },
+    ],
+    en: [
+      { icon: MapPin, label: 'Location', value: 'Antananarivo, Madagascar' },
+      { icon: GraduationCap, label: 'Education', value: "Master's in CS — ENI Fianarantsoa" },
+      { icon: Server, label: 'Focus', value: 'Infrastructure & Deployment' },
+    ],
+  }
+  const facts = quickFacts[lang]
+
   return (
     <section id="about" className="relative py-20 bg-gradient-to-b from-accent-light to-cv-muted overflow-hidden">
       {/* Background decoration */}
@@ -116,9 +131,29 @@ export default function About() {
             >
               <p className="text-lg text-black/80 leading-relaxed" dangerouslySetInnerHTML={{ __html: texts[lang] }} />
             </motion.div>
-         
-           
-          
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              viewport={{ once: true }}
+              className="grid sm:grid-cols-3 gap-4"
+            >
+              {facts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="flex items-start gap-3 bg-white rounded-xl p-4 border border-black/10 shadow-sm"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-light text-accent">
+                    <fact.icon size={17} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold uppercase tracking-wide text-black/40">{fact.label}</div>
+                    <div className="text-sm font-semibold text-black leading-snug">{fact.value}</div>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
           </motion.div>
         </div>
       </div>
