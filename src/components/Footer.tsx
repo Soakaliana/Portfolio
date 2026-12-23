@@ -11,7 +11,7 @@ export default function Footer() {
   const texts = {
     fr: {
       brand: 'Portfolio',
-      desc: `Développeur Full-Stack orienté infrastructure et déploiement, passionné par la création d'applications web et mobiles robustes.`,
+      desc: `Ingénieur en informatique orienté infrastructure et déploiement, passionné par la création d'applications web et mobiles robustes.`,
       navTitle: 'Navigation',
       nav: [
         { name: 'Accueil', href: '#home' },
@@ -35,7 +35,7 @@ export default function Footer() {
     },
     en: {
       brand: 'Portfolio',
-      desc: `Full-Stack developer focused on infrastructure and deployment, passionate about building robust web and mobile applications.`,
+      desc: `Computer engineer focused on infrastructure and deployment, passionate about building robust web and mobile applications.`,
       navTitle: 'Navigation',
       nav: [
         { name: 'Home', href: '#home' },

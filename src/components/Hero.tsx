@@ -1,68 +1,46 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowDown, Download, MapPin, Sparkles } from 'lucide-react'
+import { ArrowDown, Download, MapPin } from 'lucide-react'
 import { FaGithub, FaWhatsapp } from 'react-icons/fa'
 import { MdEmail } from 'react-icons/md'
-import { useEffect, useState } from 'react'
 import { useLanguage } from './LanguageProvider'
+import HeroScene from './three/HeroScene'
 
 const TECH_STACK = ['Next.js', 'React', 'Laravel', 'Node.js', 'Docker', 'Nginx', 'Flutter']
 
 export default function Hero() {
   const name = 'KEVIN Annop Soraya'
-  const [displayedName, setDisplayedName] = useState('')
-  const [isTyping, setIsTyping] = useState(true)
   const { lang } = useLanguage()
 
   const texts = {
     fr: {
-      badge: 'Disponible pour vos projets',
       greeting: 'Bonjour, je suis',
-      subtitle: 'Développeur Full-Stack',
-      subtitleAccent: 'Infrastructure & Déploiement',
+      subtitle: 'Ingénieur en informatique',
+      subtitleAccent: 'Développement full-stack, infrastructure et déploiement',
       description:
-        'Je conçois, développe et mets en production des applications web et mobiles robustes — conteneurisation Docker, serveurs Linux/VPS, reverse proxy Nginx — pour des entreprises et institutions. Plus de 9 projets menés de la conception au déploiement.',
+        'Je conçois, développe et mets en production des applications web et mobiles robustes pour des entreprises et des institutions, avec Docker, Nginx et des serveurs Linux. Plus de 9 projets menés de la conception au déploiement.',
       location: 'Antananarivo, Madagascar · Master Informatique ENI Fianarantsoa',
       downloadCv: 'Télécharger CV',
       contact: 'Me contacter',
       scroll: 'Découvrir',
+      scene: 'Illustration 3D : des conteneurs Docker, un serveur Nginx et une base de données MySQL reliés entre eux',
     },
     en: {
-      badge: 'Open to new opportunities',
       greeting: 'Hi, I am',
-      subtitle: 'Full-Stack Developer',
-      subtitleAccent: 'Infrastructure & Deployment',
+      subtitle: 'Computer Engineer',
+      subtitleAccent: 'Full-stack development, infrastructure and deployment',
       description:
-        'I design, build, and ship robust web and mobile applications to production — Docker containerization, Linux/VPS servers, Nginx reverse proxy — for businesses and institutions. 9+ projects delivered end-to-end, from conception to deployment.',
+        'I design, build, and ship robust web and mobile applications to production for businesses and institutions, using Docker, Nginx and Linux servers. 9+ projects delivered end-to-end, from conception to deployment.',
       location: 'Antananarivo, Madagascar · Master\'s in CS at ENI Fianarantsoa',
       downloadCv: 'Download CV',
       contact: 'Contact me',
       scroll: 'Explore',
+      scene: '3D illustration: Docker containers, an Nginx server and a MySQL database connected together',
     },
   }
 
   const t = texts[lang]
-
-  useEffect(() => {
-    setDisplayedName('')
-    setIsTyping(true)
-    let i = 0
-    let timeoutId: ReturnType<typeof setTimeout>
-
-    function type() {
-      if (i <= name.length) {
-        setDisplayedName(name.slice(0, i))
-        i++
-        timeoutId = setTimeout(type, 90)
-      } else {
-        setIsTyping(false)
-      }
-    }
-
-    type()
-    return () => clearTimeout(timeoutId)
-  }, [name])
 
   const socialLinks = [
     { icon: FaGithub, href: 'https://github.com/Soakaliana', label: 'GitHub', hoverClass: 'hover:border-[#181717] hover:bg-[#181717] hover:text-white' },
@@ -71,38 +49,22 @@ export default function Hero() {
   ]
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 pb-16 overflow-hidden hero-grid">
+    <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 pb-16 overflow-hidden">
       {/* Ambient background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-accent-light via-white to-white" />
+        <div className="absolute inset-0 hero-grid" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-accent/10 rounded-full blur-[120px]" />
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
         <div className="absolute top-32 left-8 w-64 h-64 bg-accent/15 rounded-full blur-3xl animate-blob opacity-50" />
         <div className="absolute top-48 right-12 w-72 h-72 bg-accent/10 rounded-full blur-3xl animate-blob animation-delay-2000 opacity-40" />
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="text-center">
-          {/* Status badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-8 inline-flex"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-white/80 backdrop-blur-sm px-4 py-2 text-sm font-medium text-black/70 shadow-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
-              <Sparkles size={14} className="text-accent" />
-              {t.badge}
-            </span>
-          </motion.div>
-
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-8 items-center">
+        <div className="text-center lg:text-left">
           {/* Greeting */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-lg sm:text-xl text-accent font-semibold mb-3 tracking-wide"
@@ -112,39 +74,29 @@ export default function Hero() {
 
           {/* Name */}
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15 }}
-            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-black mb-5 leading-tight"
+            className="text-4xl sm:text-6xl font-extrabold text-black mb-5 leading-tight"
           >
             <span className="relative inline-block">
-              {displayedName}
-              {isTyping && (
-                <motion.span
-                  className="inline-block text-accent ml-1"
-                  animate={{ opacity: [1, 0] }}
-                  transition={{ duration: 0.8, repeat: Infinity }}
-                >
-                  |
-                </motion.span>
-              )}
+              {name}
             </span>
           </motion.h1>
 
           {/* Role */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.25 }}
             className="mb-6"
           >
-            <p className="text-xl sm:text-2xl md:text-3xl font-bold text-black/85">
+            <p className="text-xl sm:text-2xl font-bold text-black/85">
               {t.subtitle}
-              <span className="text-accent"> · </span>
-              <span className="text-accent">{t.subtitleAccent}</span>
+              <span className="mt-1 block text-lg sm:text-xl font-semibold text-accent">{t.subtitleAccent}</span>
             </p>
             <motion.div
-              className="mx-auto mt-4 h-1 w-20 bg-accent rounded-full"
+              className="mx-auto lg:mx-0 lg:origin-left mt-4 h-1 w-20 bg-accent rounded-full"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.8, delay: 0.5 }}
@@ -153,20 +105,20 @@ export default function Hero() {
 
           {/* Description */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.35 }}
-            className="text-base sm:text-lg text-black/55 mb-4 max-w-2xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg text-black/55 mb-4 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
           >
             {t.description}
           </motion.p>
 
           {/* Location */}
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.45 }}
-            className="inline-flex items-center gap-2 text-sm text-black/45 mb-10"
+            className="inline-flex items-center gap-2 text-sm text-black/60 mb-8"
           >
             <MapPin size={15} className="text-accent shrink-0" />
             {t.location}
@@ -174,10 +126,10 @@ export default function Hero() {
 
           {/* CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10"
+            className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center mb-8"
           >
             <motion.a
               href="/CV-Kevin-Annop-Soraya.pdf"
@@ -201,15 +153,15 @@ export default function Hero() {
 
           {/* Tech stack */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-wrap justify-center gap-2 mb-10 max-w-xl mx-auto"
+            className="flex flex-wrap justify-center lg:justify-start gap-2 mb-8 max-w-xl mx-auto lg:mx-0"
           >
             {TECH_STACK.map((tech, index) => (
               <motion.span
                 key={tech}
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.65 + index * 0.05 }}
                 className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white/70 border border-black/8 text-black/60 backdrop-blur-sm shadow-sm"
@@ -221,10 +173,10 @@ export default function Hero() {
 
           {/* Social links */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.7 }}
-            className="flex justify-center gap-4"
+            className="flex justify-center lg:justify-start gap-4"
           >
             {socialLinks.map((social, index) => {
               const extraProps = social.isExternal
@@ -235,7 +187,7 @@ export default function Hero() {
                   key={social.label}
                   href={social.href}
                   {...extraProps}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.75 + index * 0.08 }}
                   whileHover={{ scale: 1.1, y: -3 }}
@@ -249,6 +201,8 @@ export default function Hero() {
             })}
           </motion.div>
         </div>
+
+        <HeroScene label={t.scene} />
       </div>
 
       {/* Scroll indicator */}

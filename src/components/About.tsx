@@ -8,9 +8,9 @@ import { useLanguage } from './LanguageProvider'
 export default function About() {
   const { lang } = useLanguage()
   const texts = {
-    fr: `Développeur Full-Stack avec une pratique concrète du déploiement et de l'administration d'infrastructure en production : conteneurisation Docker, reverse proxy Nginx, VPS Linux et hébergements cPanel. <br />
-    Plus de 9 projets menés de la conception à la mise en production — SaaS RH, mobile banking, ERP, plateformes agricoles et de santé à distance — avec une orientation croissante vers les pratiques DevOps : fiabilité applicative, automatisation et gestion d'infrastructure.`,
-    en: `Full-Stack Developer with hands-on experience deploying and administering production infrastructure: Docker containerization, Nginx reverse proxy, Linux VPS and cPanel hosting. More than 9 projects delivered from design to production — HR SaaS, mobile banking, ERP, agricultural and remote-healthcare platforms — with a growing focus on DevOps practices: application reliability, automation and infrastructure management.`
+    fr: `Ingénieur en informatique et développeur full-stack, avec une pratique concrète du déploiement et de l'administration d'infrastructure en production : conteneurisation Docker, reverse proxy Nginx, VPS Linux et hébergements cPanel. <br />
+    Plus de 9 projets menés de la conception à la mise en production (SaaS RH, mobile banking, ERP, plateformes agricoles et de santé à distance), avec une orientation croissante vers les pratiques DevOps : fiabilité applicative, automatisation et gestion d'infrastructure.`,
+    en: `Computer engineer and full-stack developer with hands-on experience deploying and administering production infrastructure: Docker containerization, Nginx reverse proxy, Linux VPS and cPanel hosting. More than 9 projects delivered from design to production (HR SaaS, mobile banking, ERP, agricultural and remote-healthcare platforms), with a growing focus on DevOps practices: application reliability, automation and infrastructure management.`
   }
 
   const quickFacts = {

@@ -9,6 +9,10 @@ import type { LucideIcon } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import type { FC } from 'react'
 import Image from 'next/image'
+import { createPortal } from 'react-dom'
+import TiltCard from './TiltCard'
+import { DeviceFrame, ScreenPlaceholder } from './DeviceFrame'
+import type { Device } from './DeviceFrame'
 import { useLanguage } from './LanguageProvider'
 
 type ProjectMeta = {
@@ -19,6 +23,7 @@ type ProjectMeta = {
   live: string
   featured: boolean
   images?: string[]
+  device?: Device
 }
 
 type ProjectText = {
@@ -222,6 +227,7 @@ export default function Projects() {
     },
     {
       technologies: ['Node.js', 'Flutter', 'MongoDB', 'VPS OVH'],
+      device: 'phone',
       category: 'Full Stack',
       icon: HeartPulse,
       github: '#',
@@ -238,6 +244,7 @@ export default function Projects() {
     },
     {
       technologies: ['Flutter', 'Supabase'],
+      device: 'phone',
       category: 'Mobile',
       icon: Smartphone,
       github: '#',
@@ -405,18 +412,12 @@ export default function Projects() {
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: index * 0.1, type: 'spring' }}
                         viewport={{ once: true }}
-                        whileHover={{ y: -12 }}
-                        className="group relative bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all border-2 border-black/10 hover:border-accent/40 card-hover"
+                        className="h-full"
                       >
-                        <div className="absolute inset-0 bg-gradient-to-br from-transparent to-transparent group-hover:from-cv-muted/50 group-hover:to-cv-muted/30 transition-all duration-300 -z-0" />
+                        <TiltCard className="group relative bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-shadow border-2 border-black/10 hover:border-accent/40">
 
-                        <div className="relative h-64 bg-gradient-to-br from-cv-muted to-white flex items-center justify-center overflow-hidden">
-                          {project.images ? (
-                            <ProjectSlider images={project.images} heightClass="h-64" />
-                          ) : (
-                            <project.icon size={80} className="text-black opacity-80" />
-                          )}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent group-hover:from-black/10 transition-all" />
+                        <div className="relative h-72 rounded-t-2xl bg-gradient-to-br from-[#d6eafc] to-[#f4f9ff] flex items-center justify-center p-6 pt-12 [transform-style:preserve-3d]">
+<ProjectScreen project={project} />
                           <div className="absolute top-4 right-4">
                             <span className="px-4 py-2 bg-white/90 backdrop-blur-sm rounded-full text-sm font-bold text-black shadow-lg">
                               {project.category}
@@ -471,6 +472,7 @@ export default function Projects() {
                             ))}
                           </div>
                         </div>
+                        </TiltCard>
                       </motion.div>
                     ))}
                 </div>
@@ -486,17 +488,11 @@ export default function Projects() {
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, delay: index * 0.1, type: 'spring' }}
                       viewport={{ once: true }}
-                      whileHover={{ y: -8 }}
-                      className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all border-2 border-black/10 hover:border-accent/40 card-hover relative"
+                      className="h-full"
                     >
-                      <div className="absolute inset-0 bg-gradient-to-br from-transparent to-transparent group-hover:from-cv-muted/50 group-hover:to-cv-muted/30 transition-all duration-300 -z-0" />
-                      <div className="relative h-48 bg-gradient-to-br from-cv-muted to-white flex items-center justify-center overflow-hidden">
-                        {project.images ? (
-                          <ProjectSlider images={project.images} heightClass="h-48" />
-                        ) : (
-                          <project.icon size={60} className="text-black opacity-80" />
-                        )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent group-hover:from-black/10 transition-all" />
+                      <TiltCard className="group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow border-2 border-black/10 hover:border-accent/40">
+                      <div className="relative h-60 rounded-t-2xl bg-gradient-to-br from-[#d6eafc] to-[#f4f9ff] flex items-center justify-center p-6 pt-12 [transform-style:preserve-3d]">
+<ProjectScreen project={project} />
                         <div className="absolute top-3 right-3">
                           <span className="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-xs font-bold text-black shadow-md">
                             {project.category}
@@ -565,6 +561,7 @@ export default function Projects() {
                           ))}
                         </div>
                       </div>
+                      </TiltCard>
                     </motion.div>
                   ))}
                 </div>
@@ -591,15 +588,9 @@ export default function Projects() {
                     index !== orderedProjects.length - 1 ? 'border-b border-black/10' : ''
                   }`}
                 >
-                  <div className="relative w-full lg:w-[44%] shrink-0 min-h-[12rem] lg:min-h-[14rem] rounded-xl overflow-hidden border border-black/10 bg-cv-muted">
-                    {project.images ? (
-                      <ProjectSlider images={project.images} heightClass="h-52 sm:h-56" />
-                    ) : (
-                      <div className="flex h-full min-h-[12rem] items-center justify-center">
-                        <project.icon size={64} className="text-black/40" />
-                      </div>
-                    )}
-                  </div>
+                  <div className="relative flex h-64 w-full lg:w-[44%] shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#d6eafc] to-[#f4f9ff] p-6">
+<ProjectScreen project={project} />
+</div>
 
                   <div className="flex min-w-0 flex-1 flex-col justify-center">
                     <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -712,13 +703,9 @@ export default function Projects() {
             &times;
           </button>
           <div className="w-full max-w-3xl bg-white rounded-xl shadow-lg p-8 flex flex-col gap-8 items-center border border-black/10">
-            <div className="w-full">
-              {selectedProject.images ? (
-                <ProjectSlider images={selectedProject.images} heightClass="h-64" />
-              ) : (
-                <selectedProject.icon size={80} className="text-black mb-4" />
-              )}
-            </div>
+            <div className="flex h-72 w-full items-center justify-center rounded-xl bg-gradient-to-br from-[#d6eafc] to-[#f4f9ff] p-6">
+<ProjectScreen project={selectedProject} />
+</div>
             <div className="w-full space-y-3">
               <h3 className="text-2xl font-bold text-black">{selectedProject.title}</h3>
               <div className="text-sm text-black/60 mb-2">{selectedProject.period || t.noPeriod}</div>
@@ -761,9 +748,21 @@ export default function Projects() {
   )
 }
 
-const ProjectSlider: FC<{ images: string[]; heightClass?: string; initialIndex?: number }> = ({
+function ProjectScreen({ project }: { project: Project }) {
+  return (
+    <DeviceFrame device={project.device ?? 'laptop'}>
+      {project.images ? (
+        <ProjectSlider images={project.images} title={project.title} />
+      ) : (
+        <ScreenPlaceholder icon={project.icon} />
+      )}
+    </DeviceFrame>
+  )
+}
+
+const ProjectSlider: FC<{ images: string[]; title: string; initialIndex?: number }> = ({
   images,
-  heightClass = 'h-64',
+  title,
   initialIndex = 0,
 }) => {
   const [current, setCurrent] = useState(initialIndex)
@@ -785,25 +784,21 @@ const ProjectSlider: FC<{ images: string[]; heightClass?: string; initialIndex?:
   }
   const next = () => setZoomIndex((zoomIndex + 1) % images.length)
   const prev = () => setZoomIndex((zoomIndex - 1 + images.length) % images.length)
-  const maxH = heightClass === 'h-64' ? '16rem' : heightClass === 'h-48' ? '12rem' : heightClass === 'h-52' ? '13rem' : heightClass === 'h-56' ? '14rem' : '16rem'
   return (
     <>
-      <div className={`relative w-full h-full flex items-center justify-center ${heightClass}`}>
+      <div className="relative w-full h-full">
         <button
           type="button"
           onClick={handleImageClick}
           aria-label="Agrandir l'image"
-          className="w-full h-full p-0 m-0 border-0 bg-transparent cursor-pointer rounded-lg"
-          style={{ lineHeight: 0 }}
+          className="absolute inset-0 cursor-zoom-in bg-transparent"
         >
           <Image
             src={images[current]}
-            alt="Projet"
-            width={800}
-            height={400}
-            className={`object-contain w-full rounded-lg ${heightClass}`}
-            style={{ maxHeight: maxH, width: '100%', height: 'auto' }}
-            priority={current === 0}
+            alt={title}
+            fill
+            sizes="(max-width: 1023px) 90vw, 480px"
+            className="object-cover object-top"
           />
         </button>
         {images.length > 1 && (
@@ -830,15 +825,15 @@ const ProjectSlider: FC<{ images: string[]; heightClass?: string; initialIndex?:
           ))}
         </div>
       </div>
-      {isOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center" onClick={() => setIsOpen(false)}>
+      {isOpen && createPortal(
+        <div className="fixed inset-0 z-[60] bg-black/80 flex items-center justify-center" onClick={() => setIsOpen(false)}>
           <div className="relative max-w-6xl w-full flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
             <button type="button" onClick={() => setIsOpen(false)} className="absolute top-2 right-2 text-white text-3xl font-bold">
               &times;
             </button>
             <Image
               src={images[zoomIndex]}
-              alt="Zoom projet"
+              alt={title}
               width={1600}
               height={900}
               className="object-contain w-auto max-w-full max-h-[90vh] rounded-lg bg-white mx-auto"
@@ -864,7 +859,8 @@ const ProjectSlider: FC<{ images: string[]; heightClass?: string; initialIndex?:
               ))}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   )

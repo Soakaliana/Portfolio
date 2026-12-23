@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Code, Palette, Database as DatabaseIcon, Server, LayoutList, Cloud, Container, Wrench, Layers } from 'lucide-react'
 import {
-  SiPhp, SiPython, SiTypescript, SiDart,
+  SiPhp, SiPython, SiTypescript, SiDart, SiFlutter,
   SiHtml5, SiCss3, SiJavascript, SiReact, SiVuedotjs, SiNextdotjs, SiTailwindcss,
   SiLaravel, SiLivewire, SiCodeigniter, SiNodedotjs, SiExpress, SiFlask,
   SiMysql, SiPostgresql, SiMongodb, SiSqlite, SiSupabase,
@@ -13,6 +13,7 @@ import {
 } from 'react-icons/si'
 import { FaJava } from 'react-icons/fa'
 import { useLanguage } from './LanguageProvider'
+import TechKeyboard from './three/TechKeyboard'
 import { ReactNode } from 'react'
 
 type Skill = {
@@ -29,6 +30,13 @@ type SkillCategory = {
 
 type ViewMode = 'list' | 'cloud'
 
+/** Touches du clavier 3D, rangée par rangée (6 par rangée). */
+const KEYBOARD = [
+  'PHP', 'JavaScript', 'TypeScript', 'Python', 'JAVA', 'Dart',
+  'Laravel', 'Livewire', 'Node.js', 'React', 'Vue.js', 'Next.js',
+  'Flutter', 'Express', 'Flask', 'Tailwind CSS', 'HTML5', 'CSS3',
+]
+
 export default function Skills() {
   const { lang } = useLanguage()
   const [view, setView] = useState<ViewMode>('list')
@@ -39,6 +47,7 @@ export default function Skills() {
       desc: 'Un aperçu des technologies et outils que je maîtrise pour concevoir, développer et déployer des applications web et mobiles modernes.',
       viewList: 'Liste',
       viewCloud: 'Nuage',
+      keyboardHint: 'Survolez ou touchez une touche du clavier',
       categories: [
         {
           title: 'Infrastructure & DevOps',
@@ -70,6 +79,7 @@ export default function Skills() {
             { name: 'Vue.js', description: 'Framework progressif' },
             { name: 'Next.js', description: 'React full-stack' },
             { name: 'Tailwind CSS', description: 'CSS utility-first' },
+            { name: 'Flutter', description: 'Applications mobiles multiplateformes' },
           ],
         },
         {
@@ -110,6 +120,7 @@ export default function Skills() {
       desc: 'An overview of the technologies and tools I use to design, build and deploy modern web and mobile applications.',
       viewList: 'List',
       viewCloud: 'Tags',
+      keyboardHint: 'Hover or tap a key',
       categories: [
         {
           title: 'Infrastructure & DevOps',
@@ -141,6 +152,7 @@ export default function Skills() {
             { name: 'Vue.js', description: 'Progressive framework' },
             { name: 'Next.js', description: 'Full-stack React' },
             { name: 'Tailwind CSS', description: 'Utility-first CSS' },
+            { name: 'Flutter', description: 'Cross-platform mobile apps' },
           ],
         },
         {
@@ -212,6 +224,7 @@ export default function Skills() {
         { ...texts[lang].categories[2].skills[4], icon: <SiVuedotjs className="text-[#42b883]" size={22} /> },
         { ...texts[lang].categories[2].skills[5], icon: <SiNextdotjs className="text-black" size={22} /> },
         { ...texts[lang].categories[2].skills[6], icon: <SiTailwindcss className="text-[#38bdf8]" size={22} /> },
+        { ...texts[lang].categories[2].skills[7], icon: <SiFlutter className="text-[#02569b]" size={22} /> },
       ],
     },
     {
@@ -251,11 +264,11 @@ export default function Skills() {
   ]
 
   const t = texts[lang]
+  const allSkills = skillCategories.flatMap((category) => category.skills)
+  const keyboardTechs = KEYBOARD.flatMap((name) => allSkills.find((skill) => skill.name === name) ?? [])
 
   return (
-    <section id="skills" className="relative py-20 bg-gradient-to-b from-cv-muted via-accent-light to-white overflow-hidden">
-      <div className="absolute top-20 right-0 w-96 h-96 bg-white rounded-full mix-blend-multiply filter blur-3xl opacity-30 -z-0" />
-
+    <section id="skills" className="relative py-20 bg-[#f1f2f4] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -283,6 +296,8 @@ export default function Skills() {
             </span>
           </motion.h2>
           <p className="text-xl text-black/60 max-w-2xl mx-auto leading-relaxed mb-8">{t.desc}</p>
+
+          <TechKeyboard techs={keyboardTechs} hint={t.keyboardHint} />
 
           <div
             className="inline-flex rounded-full border-2 border-black/15 bg-white p-1 shadow-sm"
@@ -312,7 +327,7 @@ export default function Skills() {
           </div>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto">
+        <div className={view === 'list' ? '' : 'max-w-4xl mx-auto'}>
           <AnimatePresence mode="wait">
             {view === 'list' ? (
               <motion.div
@@ -321,52 +336,25 @@ export default function Skills() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.25 }}
-                className="bg-white border border-black/10 rounded-2xl shadow-lg overflow-hidden"
+                className="grid gap-6 lg:grid-cols-2"
               >
-                {skillCategories.map((category, categoryIndex) => (
-                  <motion.article
-                    key={category.title}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, delay: categoryIndex * 0.05 }}
-                    viewport={{ once: true }}
-                    className="border-b border-black/10 last:border-b-0 px-6 sm:px-10 py-9 sm:py-10"
-                  >
-                    <header className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-6">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-accent bg-accent text-white">
-                        <category.icon size={22} strokeWidth={2} />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="text-base font-bold uppercase tracking-[0.14em] text-black">
-                          {category.title}
-                        </h3>
-                        <div className="mt-2 h-1 w-16 bg-accent" />
-                      </div>
-                    </header>
-
-                    <ul className="divide-y divide-black/10">
-                      {category.skills.map((skill, skillIndex) => (
-                        <motion.li
-                          key={skill.name}
-                          initial={{ opacity: 0 }}
-                          whileInView={{ opacity: 1 }}
-                          transition={{ duration: 0.3, delay: Math.min(skillIndex * 0.03, 0.2) }}
-                          viewport={{ once: true }}
-                          className="group flex flex-col gap-2 py-4 first:pt-0 sm:grid sm:grid-cols-[minmax(0,11rem)_1fr] sm:items-start sm:gap-x-8"
-                        >
-                          <div className="flex items-center gap-3">
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-black/15 bg-cv-muted">
-                              {skill.icon}
-                            </span>
-                            <span className="font-semibold text-black">{skill.name}</span>
-                          </div>
-                          <p className="text-sm leading-relaxed text-black/60 sm:pt-0.5 pl-[3.25rem] sm:pl-0 sm:border-l sm:border-black/10 sm:pl-6">
-                            {skill.description}
-                          </p>
-                        </motion.li>
+                {skillCategories.map((category) => (
+                  <article key={category.title} className="slab rounded-md bg-white px-6 pb-8 pt-6 sm:px-8 sm:pt-7">
+                    <h3 className="mb-6 text-xl font-bold text-black">{category.title}</h3>
+                    <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                      {category.skills.map((skill) => (
+                        <li key={skill.name} className="flex gap-3.5">
+                          <span className="mt-0.5 shrink-0 [&>svg]:h-6 [&>svg]:w-6" aria-hidden>
+                            {skill.icon}
+                          </span>
+                          <span className="min-w-0 leading-snug">
+                            <span className="block font-semibold text-black">{skill.name}</span>
+                            <span className="block text-sm text-black/60">{skill.description}</span>
+                          </span>
+                        </li>
                       ))}
                     </ul>
-                  </motion.article>
+                  </article>
                 ))}
               </motion.div>
             ) : (

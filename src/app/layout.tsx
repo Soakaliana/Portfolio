@@ -14,11 +14,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KEVIN Annop Soraya · Développeur Full-Stack & Infrastructure",
+  title: "KEVIN Annop Soraya, ingénieur en informatique",
   description:
-    "Portfolio professionnel de Kevin Annop Soraya, développeur full-stack orienté infrastructure et déploiement (Docker, Linux/VPS, Nginx). Plus de 9 projets menés de la conception à la production.",
+    "Portfolio professionnel de Kevin Annop Soraya, ingénieur en informatique et développeur full-stack orienté infrastructure et déploiement (Docker, Linux/VPS, Nginx). Plus de 9 projets menés de la conception à la production.",
   keywords: [
     "Kevin Annop Soraya",
+    "ingénieur en informatique",
     "développeur full-stack",
     "Docker",
     "Nginx",
