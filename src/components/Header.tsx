@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { MenuIcon, XIcon } from 'lucide-react'
 import { useLanguage } from './LanguageProvider'
+import Logo from './Logo'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -11,7 +12,6 @@ export default function Header() {
 
   const texts = {
     fr: {
-      logo: 'Portfolio',
       menu: 'Menu',
       nav: [
         { name: 'Accueil', href: '#home' },
@@ -23,7 +23,6 @@ export default function Header() {
       ],
     },
     en: {
-      logo: 'Portfolio',
       menu: 'Menu',
       nav: [
         { name: 'Home', href: '#home' },
@@ -68,9 +67,9 @@ export default function Header() {
             <motion.a
               href="#home"
               whileHover={{ scale: 1.05 }}
-              className="text-2xl font-extrabold text-accent"
+              className="block"
             >
-              {texts[lang].logo}
+              <Logo className="h-7 w-auto" />
             </motion.a>
 
             {/* Desktop Navigation */}
@@ -142,7 +141,7 @@ export default function Header() {
             >
               {/* Sidebar header */}
               <div className="flex items-center justify-between px-6 h-16 border-b border-black/10 shrink-0">
-                <span className="text-xl font-extrabold text-accent">{texts[lang].logo}</span>
+                <Logo className="h-6 w-auto" />
                 <button
                   onClick={closeMenu}
                   className="p-2 rounded-xl bg-cv-muted text-black hover:bg-accent hover:text-white transition-all"

@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { Heart, Github, Mail } from 'lucide-react'
 import { useLanguage } from './LanguageProvider'
+import Logo from './Logo'
 
 export default function Footer() {
   const { lang } = useLanguage()
@@ -10,7 +11,6 @@ export default function Footer() {
 
   const texts = {
     fr: {
-      brand: 'Portfolio',
       desc: `Ingénieur en informatique orienté infrastructure et déploiement, passionné par la création d'applications web et mobiles robustes.`,
       navTitle: 'Navigation',
       nav: [
@@ -34,7 +34,6 @@ export default function Footer() {
       backToTop: 'Retour en haut',
     },
     en: {
-      brand: 'Portfolio',
       desc: `Computer engineer focused on infrastructure and deployment, passionate about building robust web and mobile applications.`,
       navTitle: 'Navigation',
       nav: [
@@ -78,7 +77,7 @@ export default function Footer() {
             viewport={{ once: true }}
             className="lg:col-span-1"
           >
-            <h3 className="text-2xl font-bold mb-4 text-white">{t.brand}</h3>
+            <Logo light className="mb-5 h-9 w-auto" />
             <p className="text-white/70 mb-6">{t.desc}</p>
             <div className="flex space-x-4">
               {social.map((item, index) => (
