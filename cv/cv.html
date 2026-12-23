@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV - KEVIN Annop Soraya - Développeur Full-Stack</title>
+<style>
+@page { size: A4; margin: 13mm 15mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --accent: #1565c0; --ink: #1b1f24; --soft: #55606b; }
+body { font: 9.7pt/1.43 Calibri, Carlito, Arial, sans-serif; color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+header { display: flex; gap: 7mm; align-items: center; }
+header img { width: 25mm; height: 31mm; object-fit: cover; object-position: top; border-radius: 2mm; }
+h1 { font-size: 23pt; line-height: 1.1; }
+.role { font-size: 12.5pt; font-weight: 700; color: var(--accent); margin: 1mm 0 1.5mm; }
+.contact { color: var(--soft); }
+h2 { font-size: 11.5pt; color: var(--accent); border-bottom: .4mm solid var(--accent); padding-bottom: .6mm; margin: 4.6mm 0 2.2mm; break-after: avoid; }
+.skills { display: grid; grid-template-columns: 37mm 1fr; row-gap: .7mm; }
+.skills dt { font-weight: 700; }
+.job { margin-bottom: 3.1mm; break-inside: avoid; }
+.head { display: flex; justify-content: space-between; gap: 5mm; }
+h3 { font-size: 10.6pt; }
+h3 span { color: var(--accent); }
+.date { color: var(--soft); white-space: nowrap; }
+ul { padding-left: 4.2mm; }
+li { margin-top: .5mm; }
+li::marker { color: var(--accent); }
+.stack { color: var(--soft); margin-top: .5mm; }
+.edu { display: flex; justify-content: space-between; margin-bottom: .8mm; }
+.page2 { break-before: page; margin-top: 0; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../public/1194HF.png" alt="">
+  <div>
+    <h1>KEVIN Annop Soraya</h1>
+    <p class="role">Développeur Full-Stack | Infrastructure et déploiement</p>
+    <p class="contact">Amboditsiry, Antananarivo | +261 34 51 409 52 | <a href="mailto:kevinannopsoraya@gmail.com">kevinannopsoraya@gmail.com</a></p>
+    <p class="contact"><a href="https://github.com/Soakaliana">github.com/Soakaliana</a></p>
+  </div>
+</header>
+
+<h2>Profil</h2>
+<p>Développeur Full-Stack, titulaire d'un Master II en Informatique (ENI Fianarantsoa, 2026). 9 projets menés de la conception à la mise en production pour des entreprises à Madagascar et en France : SaaS RH, mobile banking, ERP, santé à domicile et filières agricoles. Je développe avec Laravel, Node.js, Next.js et Flutter, et je déploie moi-même mes applications avec Docker, Nginx et des serveurs Linux.</p>
+
+<h2>Formation</h2>
+<div class="edu"><p><b>Master II en Informatique Générale</b>, ENI Fianarantsoa (diplôme obtenu)</p><p class="date">2026</p></div>
+<div class="edu"><p><b>Master I en Informatique Générale</b>, ENI Fianarantsoa</p><p class="date">2025</p></div>
+<div class="edu"><p><b>Licence en Informatique Générale</b>, ENI Fianarantsoa</p><p class="date">2024</p></div>
+<div class="edu"><p><b>Baccalauréat, série D</b>, Lycée Gallo Junior, Antsirabe</p><p class="date">2020</p></div>
+
+<h2>Compétences techniques</h2>
+<dl class="skills">
+<dt>Back-end</dt><dd>Laravel, Livewire, Node.js/Express, CodeIgniter, Flask, API REST</dd>
+<dt>Front-end</dt><dd>Next.js, React, Vue.js, Tailwind CSS, Bootstrap, Blade, PWA</dd>
+<dt>Mobile</dt><dd>Flutter (Android, iOS, Web)</dd>
+<dt>Langages</dt><dd>PHP, TypeScript, JavaScript, Python, Java, Dart</dd>
+<dt>Bases de données</dt><dd>MySQL, MongoDB, SQLite, Supabase</dd>
+<dt>Infrastructure</dt><dd>Docker, Docker Compose, Nginx, Linux (Ubuntu), VPS OVH, cPanel, SSL/DNS, Vercel, cron, SMTP</dd>
+<dt>Méthodes et outils</dt><dd>Git (GitHub, GitLab), Agile Scrum, UML, Merise, 2TUP, MVC, Trello</dd>
+</dl>
+
+<h2>Expérience professionnelle</h2>
+
+<div class="job"><div class="head"><h3>Développeur Full-Stack, <span>Human Cart'Office</span></h3><p class="date">Nov. 2025 – aujourd'hui</p></div>
+<ul><li>Conception et développement du SIRH v2, une application SaaS : pointage, congés, permissions, paie, contrats et gestion des employés.</li>
+<li>Maintenance du SIRH v1 (PHP natif) : correctifs, montées de version et nouvelles fonctionnalités.</li>
+<li>Déploiement sur cPanel, alertes e-mail automatiques et tâches planifiées ; résolution d'une panne d'exécution cron.</li></ul>
+<p class="stack">Laravel, Livewire, PHP, MySQL, cPanel</p></div>
+
+<div class="job"><div class="head"><h3>Développeur Full-Stack (mission en parallèle), <span>FARCO France</span></h3><p class="date">2025 – août 2026</p></div>
+<ul><li>Développement d'une plateforme pour un prestataire de santé à domicile (PSAD) : collaborateurs, techniciens et managers, suivi des installations matérielles et des patients à distance.</li>
+<li>Déploiement et administration de la plateforme sur VPS OVH.</li></ul>
+<p class="stack">Node.js, Flutter, MongoDB, VPS OVH</p></div>
+
+<div class="job"><div class="head"><h3>Développeur Full-Stack freelance, <span>CGA Mobile Banking (Madagascar)</span></h3><p class="date">Nov. 2025 – juin 2026</p></div>
+<ul><li>Plateforme de gestion d'un réseau d'agences multi-opérateurs (YAS, Airtel, Orange) : stocks, caisse, réabonnements Canal+, facturation fournisseurs et rapprochement bancaire.</li>
+<li>Interfaces dédiées à 6 profils métier, du caissier au super-admin, avec notifications en temps réel.</li>
+<li>Déploiement conteneurisé sur VPS derrière un reverse proxy Nginx, authentification JWT.</li></ul>
+<p class="stack">Node.js/Express, Sequelize, MySQL, Next.js (PWA), Socket.io, Docker, Nginx</p></div>
+
+<h2 class="page2">Expérience professionnelle (suite)</h2>
+
+<div class="job"><div class="head"><h3>Développeur Full-Stack freelance, <span>Cafeo, ERP pour huiles essentielles</span></h3><p class="date">2026</p></div>
+<ul><li>Rédaction du cahier des charges fonctionnel et mise en place de l'architecture technique.</li>
+<li>Backoffice couvrant toute la chaîne de valeur : collecte, fournisseurs, distillation, contrôle qualité, ventes, facturation et impayés.</li>
+<li>Module de trésorerie, tableaux de bord avec exports Excel et PDF, gestion des droits par rôle.</li></ul>
+<p class="stack">Laravel 12, Sanctum, Next.js, React, TypeScript</p></div>
+
+<div class="job"><div class="head"><h3>Développeur mobile, projet personnel et freelance, <span>Zavamisy</span></h3><p class="date">2026</p></div>
+<ul><li>Application de petites annonces pour Android, iOS et Web : catégories, favoris, likes, commentaires et annonces géolocalisées à proximité.</li>
+<li>Gestion du build Android et de la configuration de production pour la publication sur le Play Store.</li></ul>
+<p class="stack">Flutter, Provider, go_router, Supabase (authentification, base de données, stockage)</p></div>
+
+<div class="job"><div class="head"><h3>Développeur Full-Stack freelance, <span>Comexoi Madagascar</span></h3><p class="date">Juil. – oct. 2025</p></div>
+<ul><li>PWA de gestion de la filière litchi : suivi des collectes, livraisons, pesage et paiements. Déploiement sur cPanel.</li></ul>
+<p class="stack">Laravel, Next.js, MySQL, cPanel</p></div>
+
+<div class="job"><div class="head"><h3>Chef de projet et développeur Full-Stack, <span>Via Industries</span></h3><p class="date">Janv. – juin 2025</p></div>
+<ul><li>Pilotage de 3 équipes sur une plateforme de gestion de matières premières agricoles (girofle, feuilles).</li>
+<li>Développement du suivi des stocks, des collectes et des flux de production de bout en bout.</li>
+<li>Résolution d'une panne serveur due à une version de PHP incompatible avec Laravel : retour à la version précédente, purge des caches et correction des erreurs CORS/404.</li></ul>
+<p class="stack">Laravel, Next.js, MySQL, cPanel</p></div>
+
+<div class="job"><div class="head"><h3>Développeur Full-Stack, <span>Université Polytechnique de MASCA</span></h3><p class="date">Août – déc. 2024</p></div>
+<ul><li>Application de gestion universitaire : notes, finances, gestion des rôles et génération de documents PDF.</li></ul>
+<p class="stack">Laravel, Blade, MySQL, Bootstrap</p></div>
+
+<div class="job"><div class="head"><h3>Développeur Full-Stack freelance, <span>Mission planning d'entreprise</span></h3><p class="date">Avr. – juin 2024</p></div>
+<ul><li>Application de gestion du personnel et de planification des tâches, avec tableau de bord interactif et rapports PDF.</li></ul>
+<p class="stack">Laravel, Vue.js, MySQL, Tailwind CSS</p></div>
+
+<h2>Langues</h2>
+<p>Français (intermédiaire), anglais (moyen), espagnol (scolaire)</p>
+
+<h2>Centres d'intérêt</h2>
+<p>Sport (football, basket), musique (flûte, guitare)</p>
+</body>
+</html>
